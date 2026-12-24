@@ -290,12 +290,13 @@
     }
     .product-detail {
       display: grid;
-      grid-template-rows: auto 1fr auto;
+      grid-template-rows: auto auto 1fr auto;
       justify-items: start;
       padding-block: clamp(10px, 1.8vw, 28px) 3px;
       font: 400 var(--reading-size)/1.38 var(--mono);
       letter-spacing: var(--mono-tracking);
     }
+    .category {margin-bottom:14px;font:400 12px/1.3 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--fade)}
     .product-detail h3 {
       margin-bottom: 12px;
       font: 400 clamp(28px, 3.05vw, 47px)/1.04 var(--serif);
@@ -791,27 +792,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
           <div class="product-panels">
             <article class="product-detail" id="product-protocol">
-              <h3>Identity</h3>
+              <span class="category">Identity</span>
+              <h3>Sign a claim on-chain</h3>
               <p>We sign claims on-chain so anyone can check them, on any blockchain.</p>
               <a class="edge-link" href="https://app.sign.global/">Build with Sign Protocol →</a>
             </article>
             <article class="product-detail" id="product-scan">
-              <h3>Identity</h3>
+              <span class="category">Identity</span>
+              <h3>Verify an attestation</h3>
               <p>Look up any attestation and check it yourself.</p>
               <a class="edge-link" href="https://scan.sign.global/">Open SignScan →</a>
             </article>
             <article class="product-detail" id="product-token">
-              <h3>Money</h3>
-              <p>SIGN is the token we share. Tokenomics, unlocking schedules, airdrops, contract addresses and where it's used.</p>
+              <span class="category">Money</span>
+              <h3>How SIGN is distributed</h3>
+              <p>SIGN is the token we share. See how the supply is allocated, when tokens unlock, and how SIGN is used across the ecosystem. You can also check the contract address and airdrop details.</p>
               <a class="edge-link" href="https://sign.global/sign">Learn about SIGN →</a>
             </article>
             <article class="product-detail" id="product-staking">
-              <h3>Money</h3>
-              <p>Stake SIGN on BNB Chain.</p>
-              <a class="edge-link" href="https://stake.sign.global/s2-bsc">Stake SIGN →</a>
+              <span class="category">Money</span>
+              <h3>Manage your stake</h3>
+              <p>SIGN holders can stake tokens during an active season to earn rewards. Season 2 has ended. Connect the wallet you used to claim your staked SIGN and rewards on BNB Chain or Base. If you used both networks, claim on each separately.</p>
+              <a class="edge-link" href="https://stake.sign.global/s2-bsc">View staking dashboard →</a>
             </article>
             <article class="product-detail" id="product-orange">
-              <h3>Community</h3>
+              <span class="category">Community</span>
+              <h3>Meet the community</h3>
               <p>Where we meet. Seasons, Oranges and community events in one app.</p>
               <a class="edge-link" href="https://orange.sign.global/">Join Orange Dynasty →</a>
             </article>
