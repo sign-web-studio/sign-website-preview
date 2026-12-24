@@ -44,7 +44,7 @@
   function measure() {
     var nav = hero.querySelector('.nav');
     headerHeight = nav.offsetHeight;
-    sideInset = nav.getBoundingClientRect().left - hero.getBoundingClientRect().left;
+    sideInset = nav.querySelector(".nav__logo").getBoundingClientRect().left - hero.getBoundingClientRect().left;
     contentGap = parseFloat(getComputedStyle(row).columnGap);
     startHeight = window.innerHeight;
     var narrow = hero.clientWidth <= 800;
