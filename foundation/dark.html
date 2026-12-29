@@ -312,6 +312,17 @@
       margin-top: clamp(15px, 1.75vw, 24px);
       font-size: 13px;
     }
+    .token-copy p + p {margin-top:1em}
+    .token-links {
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px clamp(18px,2vw,32px);
+      margin-top:clamp(18px,1.75vw,24px);
+    }
+    .token-links .edge-link {white-space:nowrap;margin:0}
+    @media(max-width:960px) {
+      .token-links .edge-link:first-child {flex-basis:100%}
+    }
     [data-enhanced] .is-current h3 {
       animation: detail-type 235ms steps(13, end) backwards;
     }
@@ -787,7 +798,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <a class="slug" href="#product-protocol">Sign Protocol</a>
             <a class="slug" href="#product-scan">SignScan</a>
             <a class="slug" href="#product-token">SIGN Token</a>
-            <a class="slug" href="#product-staking">SIGN Staking</a>
             <a class="slug" href="#product-orange">Orange Dynasty</a>
           </div>
           <div class="product-panels">
@@ -806,14 +816,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <article class="product-detail" id="product-token">
               <span class="category">Money</span>
               <h3>How SIGN is distributed</h3>
-              <p>SIGN is the token we share. See how the supply is allocated, when tokens unlock, and how SIGN is used across the ecosystem. You can also check the contract address and airdrop details.</p>
-              <a class="edge-link" href="https://sign.global/sign">Learn about SIGN →</a>
-            </article>
-            <article class="product-detail" id="product-staking">
-              <span class="category">Money</span>
-              <h3>Staking and rewards</h3>
-              <p>SIGN holders can commit their tokens for a period of time to earn rewards. The program encourages long-term participation in the Sign ecosystem.</p>
-              <a class="edge-link" href="https://stake.sign.global/">Explore staking →</a>
+              <div class="token-copy">
+                <p>SIGN is the token we share. See how the supply is allocated, when tokens unlock, and how SIGN is used across the ecosystem. You can also check the contract address and airdrop details.</p>
+                <p>Already hold SIGN? See staking seasons and rewards, or bridge it to another chain.</p>
+              </div>
+              <div class="token-links">
+                <a class="edge-link" href="https://sign.global/sign">Learn about SIGN →</a>
+                <a class="edge-link" href="https://stake.sign.global/">SIGN Staking →</a>
+                <a class="edge-link" href="https://bridge.sign.global/">SIGN Bridge →</a>
+              </div>
             </article>
             <article class="product-detail" id="product-orange">
               <span class="category">Community</span>
@@ -829,7 +840,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <footer class="frame end">
       <div class="end-main">
         <a class="brand" href="#top" aria-label="Sign Foundation, back to top"><span class="brand-mark" aria-hidden="true"></span>Foundation</a>
-        <div><h2>Ecosystem</h2><nav aria-label="Ecosystem"><a href="#product-token">SIGN Token</a><a href="#product-orange">Orange Dynasty</a><a href="#product-protocol">Sign Protocol</a><a href="#product-scan">SignScan</a><a href="#product-staking">Staking</a></nav></div>
+        <div><h2>Ecosystem</h2><nav aria-label="Ecosystem"><a href="#product-protocol">Sign Protocol</a><a href="#product-scan">SignScan</a><a href="#product-token">SIGN Token</a><a href="#product-orange">Orange Dynasty</a></nav></div>
         <div><h2>Resources</h2><nav aria-label="Resources"><a href="https://docs.sign.global/">Docs</a><a href="https://sign.global/Sign_SIGN_MiCA_Whitepaper.pdf">Whitepaper</a></nav></div>
         <div class="contact"><h2>Contact Us</h2><a class="edge-link" href="mailto:info@signfoundation.org">info@signfoundation.org</a></div>
       </div>
@@ -894,9 +905,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
     });
 
+    if (location.hash === "#product-staking") {
+      history.replaceState(null, "", "#product-token");
+      requestAnimationFrame(() => index.scrollIntoView({block:"start",behavior:"instant"}));
+    }
     select(Math.max(0, items.findIndex(({ panel }) => "#" + panel.id === location.hash)));
     index.dataset.enhanced = "";
     function showProduct(hash) {
+      if (hash === "#product-staking") hash = "#product-token";
       const pos = items.findIndex(({panel}) => "#" + panel.id === hash);
       if (pos < 0) return;
       select(pos);
