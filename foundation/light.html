@@ -692,13 +692,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .seal.is-live .badge-view { visibility: visible; }
     .seal.is-live img { visibility: hidden; }
   </style>
+<style>
+.mast{position:relative;z-index:10;flex-wrap:nowrap;white-space:nowrap}
+.mast #menu-toggle{display:none;background:transparent;color:inherit;padding:0;border:0;cursor:pointer}
+@media(max-width:990px){.mast nav{gap:13px;font-size:12px}}
+@media(max-width:860px){
+ .mast{padding-block:16px 8px;gap:8px}
+ .mast>.edge-link{order:1;margin-left:auto}
+ .mast .navigation{order:2;position:relative}
+ .mast .navigation nav{color:#201c18}
+ .mast #menu-toggle{width:40px;height:40px;display:grid;align-content:center;justify-content:center;gap:6px;border-radius:10px}
+ .mast #menu-toggle:hover,.mast #menu-toggle[aria-expanded=true]{background:#ffad602b}
+ .mast #menu-toggle span{display:block;width:20px;height:1.5px;background:currentColor}
+ .mast #menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+ .mast #menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+ .mast nav{display:none;position:absolute;z-index:12;top:calc(100% + 7px);right:0;width:198px;flex-direction:column;gap:0;padding:6px;border-radius:13px;background:#fffdf9;box-shadow:0 12px 34px #3c220e24,0 0 0 1px #211e1a12;font-size:14px}
+ .mast #menu-toggle[aria-expanded=true]+nav{display:flex}
+ .mast nav a{display:flex;align-items:center;padding:0 14px;min-height:44px;border-radius:8px}
+ .mast nav a:is(:hover,:focus-visible){text-decoration:none;background:#ffefdc}
+}
+
+@media(prefers-reduced-motion:no-preference){#menu-toggle span{transition:transform .18s}}
+</style>
 </head>
 <body>
   <canvas class="page-halftone" aria-hidden="true"></canvas>
   <div class="page" id="top">
     <header class="frame mast">
       <a class="brand" href="#top" aria-label="Sign Foundation, top of page"><span class="brand-mark" aria-hidden="true"></span>Foundation</a>
-      <nav aria-label="Main"><a href="#mission">Mission</a><a href="#product-token">SIGN</a><a href="#product-orange">Community</a><a href="#ecosystem">Products</a><a href="https://docs.sign.global/">Docs</a></nav>
+      <div class="navigation"><button type="button" id="menu-toggle" aria-label="Main menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button><nav id="main-nav" aria-label="Main"><a href="#mission">Mission</a><a href="#product-token">SIGN</a><a href="#product-orange">Community</a><a href="#ecosystem">Products</a><a href="https://docs.sign.global/">Docs</a></nav></div>
       <a class="edge-link" href="https://orange.sign.global/">Join us</a>
     </header>
 
@@ -5266,5 +5288,20 @@ three/build/three.module.js:
    *)
 */
 </script>
+<script>(()=>{const menuButton=document.querySelector('#menu-toggle'),navigation=document.querySelector('.navigation');
+function closeNav(){menuButton.setAttribute('aria-expanded','false')}
+menuButton.onclick=()=>{
+
+ menuButton.setAttribute('aria-expanded',String(menuButton.getAttribute('aria-expanded')!=='true'))
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){closeNav();menuButton.focus()}
+});
+for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{
+ if(!navigation.contains(e.target))closeNav()
+});
+document.querySelector('#main-nav').addEventListener('click',closeNav);
+matchMedia('(max-width:860px)').addEventListener('change',closeNav);
+})();</script>
 </body>
 </html>
